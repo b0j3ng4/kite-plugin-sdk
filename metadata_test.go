@@ -32,31 +32,31 @@ func TestLoadMetadata_FromCwd(t *testing.T) {
 
 func TestPluginInfoFromMetadata(t *testing.T) {
 	tests := []struct {
-		name           string
-		meta           PluginMetadata
-		wantErr        bool
-		wantName       string
-		wantType       string
+		name              string
+		meta              PluginMetadata
+		wantErr           bool
+		wantName          string
+		wantType          string
 		wantDeterministic bool
-		wantNetwork    bool
+		wantNetwork       bool
 	}{
 		{
-			name:           "valid emitter",
-			meta:           PluginMetadata{Name: "test", Type: "emitter", Deterministic: true, Network: false},
-			wantErr:        false,
-			wantName:       "test",
-			wantType:       "emitter",
+			name:              "valid emitter",
+			meta:              PluginMetadata{Name: "test", Type: "emitter", Deterministic: true, Network: false},
+			wantErr:           false,
+			wantName:          "test",
+			wantType:          "emitter",
 			wantDeterministic: true,
-			wantNetwork:    false,
+			wantNetwork:       false,
 		},
 		{
-			name:           "valid secret",
-			meta:           PluginMetadata{Name: "vault", Type: "secret", Deterministic: false, Network: true},
-			wantErr:        false,
-			wantName:       "vault",
-			wantType:       "secret",
+			name:              "valid secret",
+			meta:              PluginMetadata{Name: "vault", Type: "secret", Deterministic: false, Network: true},
+			wantErr:           false,
+			wantName:          "vault",
+			wantType:          "secret",
 			wantDeterministic: false,
-			wantNetwork:    true,
+			wantNetwork:       true,
 		},
 		{
 			name:    "missing type",
@@ -99,12 +99,12 @@ func TestPluginInfoFromMetadata(t *testing.T) {
 
 func TestLoadPluginInfo(t *testing.T) {
 	tests := []struct {
-		name       string
-		metaJSON   string
-		wantName   string
-		wantType   string
-		wantDet    bool
-		wantNet    bool
+		name     string
+		metaJSON string
+		wantName string
+		wantType string
+		wantDet  bool
+		wantNet  bool
 	}{
 		{
 			name:     "secret plugin",

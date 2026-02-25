@@ -8,10 +8,10 @@ import (
 
 func TestHandleHandshake(t *testing.T) {
 	tests := []struct {
-		name       string
-		metaJSON   string
-		wantOK     bool
-		wantName   string
+		name     string
+		metaJSON string
+		wantOK   bool
+		wantName string
 	}{
 		{
 			name:     "success",
